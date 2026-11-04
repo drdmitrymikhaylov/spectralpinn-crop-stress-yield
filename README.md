@@ -136,16 +136,25 @@ camera's green band is 27 nm wide and centred at 560 nm, so it cannot form PRI
 at all. Adding two 10 nm bands at 531 and 570 recovers 0.11 AUC of heat
 detection and adds 0.01 to drought, which is inside the noise of the five
 draws. Adding one 1610 nm band recovers 0.02 of drought and does nothing for
-heat.
+heat. (Both sentences hold under the per-spectrum normalisation this table
+was run with; treated like for like the pair's heat gain is +0.054 to
++0.103 and the 1610 nm band's drought gain +0.008 to +0.011, inside the
+noise — see check 6 in [Checking the numbers](#checking-the-numbers), added
+2026-11-04.)
 
 That is the cleanest result in this repository, because it is an intervention
 rather than a correlation. Each hardware addition buys back the stress its
 mechanism predicts. For heat that is exact. For drought it is a matter of
 degree: the right band buys twice what the wrong pair does, not everything
-against nothing.
+against nothing — under the published normalisation; with brightness kept
+the order reverses (0.008 against 0.015) and neither gain is clear of the
+noise (check 6).
 
 **The design rule.** If the mission is irrigation scheduling, five bands plus
-one shortwave band is enough and a hyperspectral head is not worth its weight.
+one shortwave band is enough and a hyperspectral head is not worth its weight
+(the five bands alone sit at 0.82 under every treatment in check 6; the
+shortwave band's +0.023 shrinks to +0.008–0.011 once the normalisation is
+equalised, so the rule rests on the five bands, not on the sixth).
 If the mission is heat or light stress, no multispectral camera will do it.
 You need either narrow bands placed on the xanthophyll feature or a
 hyperspectral sensor.
@@ -456,7 +465,77 @@ and trails it on drought by 0.015 (2.2 sd). RGB is the one instrument here not
 normalised per spectrum, since it has three bands, so it keeps absolute
 brightness. That may be what helps. I have not separated the two. These sd
 cover sensor noise only. The split is the same two blocks every time, so they
-say nothing about a different pair of rooms.
+say nothing about a different pair of rooms. (Separated on 2026-11-04 in
+check 6 below: it is what helps. Treated like the other cameras, RGB is
++0.009 on heat, 1.0 sd.)
+
+**6. The cascade under four normalisations.** Added 4 November 2026. Every
+instrument above except RGB is normalised per spectrum before the model sees
+it (SNV: the spectrum's mean subtracted, its sd divided out). On 501 bands
+that removes brightness and little else; on five bands it removes two of
+five degrees of freedom, on eight bands two of eight. So part of what a band
+addition "buys" could be degrees of freedom handed back, and RGB, fed raw,
+is not on the same footing as the five-band camera it beats. The whole
+cascade was re-run (`results/normalisation_check.json`; same plants, same
+block split, same five noise draws with the same seeds) under four
+treatments: the published one (SNV above three bands, RGB raw — it
+reproduces the table above to 2·10⁻⁵ in AUC); raw for
+everyone; SNV for everyone; and SNV plus the two numbers SNV removes, the
+spectrum's mean and sd, as extra features, so that nothing is thrown away.
+
+| instrument | drought: published | raw | SNV | SNV + brightness | heat: published | raw | SNV | SNV + brightness |
+|---|---|---|---|---|---|---|---|---|
+| field spectroradiometer | 0.881 | 0.905 | 0.881 | 0.895 | 0.982 | 0.981 | 0.982 | 0.982 |
+| drone hyperspectral, VNIR | 0.831 | 0.851 | 0.831 | 0.847 | 0.906 | 0.916 | 0.906 | 0.914 |
+| drone hyperspectral + SWIR | 0.839 | 0.882 | 0.839 | 0.858 | 0.958 | 0.963 | 0.958 | 0.958 |
+| multispectral, 5 bands | 0.817 | 0.819 | 0.817 | 0.823 | 0.694 | 0.716 | 0.694 | 0.704 |
+| multispectral + 1610 nm | 0.839 | 0.830 | 0.839 | 0.831 | 0.684 | 0.732 | 0.684 | 0.717 |
+| multispectral + 531/570 pair | 0.828 | 0.822 | 0.828 | 0.839 | 0.803 | 0.769 | 0.803 | 0.808 |
+| multispectral + both | 0.845 | 0.830 | 0.845 | 0.842 | 0.789 | 0.775 | 0.789 | 0.802 |
+| RGB | 0.802 | 0.802 | 0.558 | 0.798 | 0.725 | 0.725 | 0.569 | 0.724 |
+
+The gains the text quotes, over the five-band camera, ± in sd of the
+difference as in check 5:
+
+| added to the five-band camera | drought: published | raw | SNV + brightness | heat: published | raw | SNV + brightness |
+|---|---|---|---|---|---|---|
+| one band at 1610 nm | +0.023 (3.2 sd) | +0.011 (1.4 sd) | +0.008 (1.3 sd) | −0.011 (−1.0 sd) | +0.016 (1.5 sd) | +0.013 (1.1 sd) |
+| narrow pair at 531 and 570 nm | +0.011 (1.4 sd) | +0.003 (0.4 sd) | +0.015 (2.1 sd) | +0.109 (10.7 sd) | +0.054 (4.9 sd) | +0.103 (9.6 sd) |
+| both additions | +0.029 (4.2 sd) | +0.011 (1.4 sd) | +0.019 (3.2 sd) | +0.095 (5.9 sd) | +0.060 (4.7 sd) | +0.098 (7.0 sd) |
+| RGB instead | −0.015 (−2.2 sd) | −0.017 (−2.2 sd) | −0.025 (−3.0 sd) | +0.030 (3.0 sd) | +0.009 (1.0 sd) | +0.020 (2.0 sd) |
+
+(The SNV column of the first table is the published column with RGB also
+normalised: three values with zero mean and unit sd carry one degree of
+freedom, and RGB falls to 0.56 / 0.57. It is omitted from the gains table.)
+
+Four things follow. **The heat result survives, at half or full size
+depending on the treatment.** The 531/570 pair buys heat under every
+treatment, 4.9 to 10.7 sd — but +0.054 raw against +0.109 published,
+because SNV costs the five-band camera 0.021 of heat (0.716 → 0.694) and
+hands the seven-band camera 0.034 (0.769 → 0.803): about half of the
+published +0.109 is normalisation, not the two bands. With brightness kept
+the gain is back at +0.103. **The drought gains do not survive like for
+like.** The 1610 nm band's +0.023 (3.2 sd) becomes +0.011 (1.4 sd) raw and
++0.008 (1.3 sd) with brightness kept; "the right band buys twice what the
+wrong pair does" holds only under the published normalisation — raw it is
+0.011 against 0.003, with brightness kept it reverses, 0.008 against 0.015.
+And the 1610 nm band, which "does nothing for heat" under SNV (−0.011),
+adds +0.016 and +0.013 to heat under the other two — none of the three
+clear of noise. **The RGB anomaly was the normalisation.** Like for like,
+RGB is +0.009 (1.0 sd) on heat raw and +0.020 (2.0 sd) with brightness
+kept, against the +0.030 (3.0 sd) the table shows; its drought deficit
+stays, −0.017 to −0.025. **SNV is not free on the full-range instruments.**
+It costs the field spectroradiometer 0.024 of drought AUC (0.905 → 0.881),
+the VNIR head 0.019 and the SWIR head 0.043 — in a growth chamber under a
+contact probe there is little illumination to remove, and brightness
+itself carries water. What does not move: under every treatment the field
+spectroradiometer is first and RGB last on drought, the three hyperspectral
+instruments sit above every camera on heat, and the range cut at 1000 nm
+costs drought 0.054 raw against 0.050 published. What this does not show: one normalisation
+family (SNV and its complement), one model, the same two blocks and five
+draws as before, and nothing about which treatment is right for a drone —
+in the field, where illumination does vary, SNV earns its keep in a way it
+cannot here.
 
 ---
 

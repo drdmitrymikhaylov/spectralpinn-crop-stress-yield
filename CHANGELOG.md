@@ -2,6 +2,25 @@
 
 Dated notes on what changed on this page and why. Newest first.
 
+## 2026-11-04
+
+- Check 6, "The cascade under four normalisations": the sensor cascade re-run
+  with the same seeds under the published treatment (SNV above three bands,
+  RGB raw; reproduces exp2 to 2e-5), raw for all, SNV for all, and SNV plus
+  the spectrum's mean and sd. The 531/570 pair's heat gain is +0.054 raw
+  against +0.109 published (about half of it was normalisation; +0.103 with
+  brightness kept); the 1610 nm band's drought gain +0.023 (3.2 sd) falls to
+  +0.008–0.011 (1.3–1.4 sd) like for like and the "right band buys twice the
+  wrong pair" order reverses with brightness kept; RGB's +0.030 over the
+  five-band camera on heat is +0.009 (1.0 sd) like for like; SNV costs the
+  three full-range instruments 0.019–0.043 of drought AUC. Three sentences in
+  "What survives the instrument?" and the design rule qualified in place;
+  check 5's "I have not separated the two" answered.
+- `results/normalisation_check.json`, `tests/test_normalisation.py` (6 tests;
+  README-pinning suite 11/11). `tests/test_all.py` now skips on a clone
+  without the EcoSIS data instead of failing (it needs `data/`, which is not
+  redistributed).
+
 ## 2026-10-19
 
 - LICENSE now holds the standard MIT text and LICENSE-CONTENT the standard CC BY 4.0 text, so GitHub recognises the licence (it showed "Other" before). The terms are unchanged; the note on what each licence covers moved to `NOTICE.md`.

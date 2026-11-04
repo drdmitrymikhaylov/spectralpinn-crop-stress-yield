@@ -1,8 +1,20 @@
-"""Checks run before any number on the public page is believed."""
+"""Checks run before any number on the public page is believed.
 
+Needs the reduced EcoSIS spectra in data/ (not redistributed here -- see
+data/SOURCE.md).  On a clone without them this module is skipped; the
+README-pinning tests next to it need no data.
+"""
+
+import pathlib
 import sys
 
+import pytest
+
 sys.path.insert(0, 'src')
+
+if not (pathlib.Path(__file__).resolve().parents[1] / "data" / "crops_meta.csv").exists():
+    pytest.skip("EcoSIS spectra not present in data/ (see data/SOURCE.md)",
+                allow_module_level=True)
 
 import numpy as np
 
