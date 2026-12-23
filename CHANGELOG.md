@@ -2,6 +2,33 @@
 
 Dated notes on what changed on this page and why. Newest first.
 
+## 2026-12-23
+
+- Check 7, "The canopy step under three treatments, with the plot as the
+  unit": the four leaf-to-canopy cells re-run raw, SNV (the published rows,
+  reproduced within 2.7e-3) and SNV with brightness kept, with a plot-level
+  bootstrap interval on every cell (the drought/control subset has 12 plots,
+  six a side; the published intervals resampled the 62 canopy spectra) and
+  every comparison between cells as a paired difference over the same plot
+  draws. `results/exp3_normalisation_check.json`,
+  `tests/test_canopy_normalisation.py`.
+- **Qualified:** "a full-spectrum model does not survive the scale change —
+  it lands at chance" is an SNV result. Brightness carries drought in the
+  field (mean canopy reflectance 0.244 droughted against 0.219 control, AUC
+  0.713 on that number); fed raw reflectance the same model transfers at
+  0.634, about its leaf-on-leaf 0.642, and the canopy-trained model reads
+  0.801 against 0.747. The index model is still ahead of either transfer,
+  +0.182 [+0.08, +0.29] over raw, clear of zero.
+- **Qualified:** "the obvious fix makes it worse, reliably backwards" holds
+  in direction under SNV (−0.155 [−0.27, −0.02]) but the 0.37's plot-level
+  interval reaches 0.57; raw, standardising costs 0.034, inside the noise.
+- **Qualified:** "the canopy carries more drought signal than the leaf" is
+  clear of zero at the plot level for the index model (+0.190 [+0.03,
+  +0.31]) and not for the full-spectrum one under any treatment.
+- Answered check 6's open question about the drone: in these field canopies
+  SNV costs the canopy model and the transferred model; the ratio indices
+  need no normalisation and do best.
+
 ## 2026-11-04
 
 - Check 6, "The cascade under four normalisations": the sensor cascade re-run

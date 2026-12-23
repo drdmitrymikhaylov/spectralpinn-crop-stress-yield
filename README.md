@@ -185,19 +185,27 @@ Three things follow.
 changes leaf angle, wilting and exposed soil. All of that is in a canopy
 view and none of it is in a contact measurement. The field leaf-level number
 (0.65) is also far below the growth-chamber number for milkweed (0.88), which
-is the usual gap between a controlled experiment and a field.
+is the usual gap between a controlled experiment and a field. (Check 7 below
+reads this with the plot as the unit — there are twelve: it holds for the
+index model, +0.19 [+0.03, +0.31], and not clearly for the full-spectrum one.)
 
 **A full-spectrum model does not survive the scale change.** It lands at
 chance, while an index model transfers at the same accuracy it achieves when
 trained on canopy data directly. The indices were defined by mechanism before
 any fitting. The full-spectrum model fitted whatever separated the leaf
-classes, including things that exist only in a contact measurement.
+classes, including things that exist only in a contact measurement. (Check 7
+below: "at chance" is a result of the SNV normalisation the model was fed —
+on raw reflectance the same model transfers at 0.634, about its leaf-on-leaf
+level, because brightness itself carries drought in the field; the index
+model is still ahead of it by 0.18, clear of zero.)
 
 **The obvious fix makes it worse.** Standardising each measurement mode to its
 own mean and variance is the cheapest domain adaptation there is. It drops the
 full-spectrum transfer from 0.52 to 0.37, reliably backwards. Scaling does not
 align two distributions that differ in shape, and a mis-specified correction
-is worse than none.
+is worse than none. (Check 7 below: that is a statement about spectra SNV has
+already scaled — raw, standardising costs 0.03, inside the noise — and the
+0.37's plot-level interval reaches 0.57, so "reliably" is too strong.)
 
 The confuser stays hard. Separating drought from a sink manipulation (fruit
 removal — stressed but not thirsty) and control reaches 0.52 at leaf scale and
@@ -535,7 +543,117 @@ costs drought 0.054 raw against 0.050 published. What this does not show: one no
 family (SNV and its complement), one model, the same two blocks and five
 draws as before, and nothing about which treatment is right for a drone —
 in the field, where illumination does vary, SNV earns its keep in a way it
-cannot here.
+cannot here. (Asked of the field canopies on 2026-12-23 in check 7 below: it
+does not earn it there either.)
+
+**7. The canopy step under three treatments, with the plot as the unit.**
+Added 23 December 2026. The leaf-to-canopy table above was computed with
+every full-spectrum model fed SNV-normalised spectra — the choice check 6
+found expensive in the growth chamber — and the Cucurbita field canopies are
+the one place on this page where the illumination SNV is meant to remove
+does vary. The four cells were re-run raw, SNV (the published rows; they
+come back within 2.7e-3 of the stored values — the logistic solver's build
+has moved since September, and on 62 canopy spectra one rank flip is 0.001
+of AUC) and SNV with the spectrum's mean and sd appended as two features.
+Two things the table had not said: its intervals resample the 62 canopy
+spectra one at a time while the cross-validation holds out whole plots, and
+the drought-against-control subset has **12 plots (six droughted, six
+control)**, not the experiment's 19. Every cell below carries a plot-level
+interval instead (plots resampled with replacement, the stored out-of-fold
+scores pooled; nothing is refitted), and every comparison between two cells
+is a paired difference over the same plot draws. The index rows are ratios
+of raw reflectance and do not change. `results/exp3_normalisation_check.json`
+holds every number; `tests/test_canopy_normalisation.py` pins the page to it.
+
+AUC, drought against control, with the plot-level 95 % interval:
+
+| | raw | SNV (published) | SNV + brightness | indices |
+|---|---|---|---|---|
+| leaf → leaf | 0.642 [0.55, 0.74] | 0.648 [0.55, 0.74] | 0.664 [0.57, 0.75] | 0.627 [0.56, 0.69] |
+| canopy → canopy | 0.801 [0.68, 0.94] | 0.747 [0.64, 0.87] | 0.735 [0.64, 0.85] | 0.817 [0.66, 0.93] |
+| leaf → canopy | 0.634 [0.43, 0.78] | 0.522 [0.31, 0.73] | 0.546 [0.34, 0.74] | 0.817 [0.68, 0.92] |
+| leaf → canopy, standardised | 0.600 [0.35, 0.78] | 0.367 [0.19, 0.57] | 0.436 [0.25, 0.66] | 0.811 [0.71, 0.92] |
+
+**Brightness carries drought in the field.** The mean reflectance of a
+droughted canopy spectrum is 0.244 against 0.219 for a control plot (AUC
+0.713 on that one number; 0.652 at the leaf, where the two means are 0.297
+and 0.288), and brightness varies 1.9 times more across canopy spectra than
+across leaves. SNV removes exactly that. Raw, the canopy-trained model
+reads 0.801 against the published 0.747 (+0.054 [−0.01, +0.14], ahead in
+94 % of plot draws), and the leaf model carried up to the canopy reads
+**0.634 raw** against the published 0.522 (+0.113 [−0.06, +0.25], 91 %) —
+about where the same model sits on leaves (0.642). Paired differences
+between treatments, same plot draws:
+
+| cell | raw − SNV | indices − raw | indices − SNV |
+|---|---|---|---|
+| leaf → leaf | −0.006 [−0.04, +0.03], 34 % | −0.015 [−0.07, +0.04], 28 % | −0.021 [−0.08, +0.03], 22 % |
+| canopy → canopy | +0.054 [−0.01, +0.14], 94 % | +0.016 [−0.13, +0.14], 55 % | +0.070 [−0.04, +0.17], 89 % |
+| leaf → canopy | +0.113 [−0.06, +0.25], 91 % | +0.182 [+0.08, +0.29], 100 % | +0.295 [+0.12, +0.46], 100 % |
+| leaf → canopy, standardised | +0.233 [+0.02, +0.39], 98 % | +0.211 [+0.05, +0.44], 99 % | +0.445 [+0.23, +0.66], 100 % |
+
+(Difference, its plot-level 95 % interval, and the share of plot draws in
+which the first is ahead.)
+
+**Three sentences of the canopy section, re-read.** *"A full-spectrum
+model does not survive the scale change — it lands at chance"* is an SNV
+statement. Fed raw reflectance the same model survives about as well as it
+works at all (0.634 against 0.642 on leaves), with a plot interval of
+[0.43, 0.78]. What holds under every treatment is that the index model is
+ahead of it — +0.182 [+0.08, +0.29] over the raw transfer, +0.295
+[+0.12, +0.46] over the published one, clear of zero both times — and that
+the indices transfer at exactly the accuracy they reach when trained on
+canopy data (0.817 both ways; paired difference 0.000 [−0.10, +0.10]).
+*"The obvious fix makes it worse, reliably backwards."* Under SNV the
+direction holds at the plot level (−0.155 [−0.27, −0.02]; standardising
+wins in 1 % of plot draws), but the 0.367's plot interval reaches 0.57, so
+"reliably backwards" is not shown with twelve plots; raw, standardising
+costs −0.034 [−0.13, +0.07] — nothing; with brightness kept, −0.109
+[−0.25, +0.05]. The sentence is about standardising spectra that SNV has
+already scaled. *"The canopy carries more drought signal than the leaf."*
+With the index model, yes: +0.190 [+0.03, +0.31], 99 % of plot draws. With
+the full spectrum it is +0.099 [−0.06, +0.24] under SNV, ahead in 91 % of
+plot draws, and +0.160 [0.00, +0.33] raw — the lower end at zero or below
+each time. The claim rests on the index rows.
+
+| comparison | raw | SNV (published) | SNV + brightness | indices |
+|---|---|---|---|---|
+| canopy → canopy minus leaf → leaf | +0.160 [0.00, +0.33], 97 % | +0.099 [−0.06, +0.24], 91 % | +0.071 [−0.07, +0.20], 85 % | +0.190 [+0.03, +0.31], 99 % |
+| canopy → canopy minus leaf → canopy | +0.167 [−0.02, +0.40], 96 % | +0.225 [0.00, +0.45], 98 % | +0.190 [−0.01, +0.41], 96 % | 0.000 [−0.10, +0.10], 49 % |
+| standardised minus plain, leaf → canopy | −0.034 [−0.13, +0.07], 22 % | −0.155 [−0.27, −0.02], 1 % | −0.109 [−0.25, +0.05], 10 % | −0.005 [−0.08, +0.10], 42 % |
+
+**The published intervals, by the other unit.** Spectrum-level (as printed
+in the canopy section) against plot-level, for the published cells:
+
+| | full spectrum: by spectrum | by plot | indices: by spectrum | by plot |
+|---|---|---|---|---|
+| leaf → leaf | [0.59, 0.70] | [0.55, 0.74] | [0.57, 0.69] | [0.56, 0.69] |
+| canopy → canopy | [0.61, 0.86] | [0.64, 0.87] | [0.70, 0.92] | [0.66, 0.93] |
+| leaf → canopy | [0.36, 0.67] | [0.31, 0.73] | [0.71, 0.91] | [0.68, 0.92] |
+| leaf → canopy, standardised | [0.23, 0.51] | [0.19, 0.57] | [0.70, 0.91] | [0.71, 0.92] |
+
+The plot-level interval is wider for three of the four full-spectrum cells
+and about the same for canopy → canopy; the index intervals hardly move.
+The three-class accuracies (control, drought, sink) read 0.482 and 0.535
+raw against the published 0.516 and 0.500 at leaf and canopy scale, 0.522
+and 0.488 with brightness kept — within 0.04 everywhere, nothing to read on
+86 canopy spectra.
+
+What this says for the drone question check 6 left open: in these field
+canopies the brightness SNV removes carried the treatment — a droughted plot
+is brighter — so the model allowed to see it did better at the canopy and
+transferred better from the leaf, and the ratio indices, which are robust to
+a multiplicative scaling without being told so, did best of all. What this
+does not show: twelve plots and 62 canopy spectra, so every full-spectrum
+interval is 0.2 to 0.4 wide and few comparisons clear zero (the index
+model's lead over either full-spectrum transfer, its canopy-over-leaf gain,
+and the cost of SNV once the spectra are also standardised); the
+plot-level intervals resample scored predictions, not refits; one
+normalisation family, one model, one crop and one season; the canopy spectra
+were taken with a hand-held instrument above the plot on the same days as
+the leaves, under one sun — a drone flying at other hours and angles would
+see brightness differences that are not drought, which these data cannot
+price.
 
 ---
 

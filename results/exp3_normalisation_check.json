@@ -1,0 +1,530 @@
+{
+ "config": {
+  "n_leaf": 517,
+  "n_canopy": 86,
+  "treatments": [
+   "raw",
+   "snv",
+   "snv+brightness"
+  ],
+  "brightness": {
+   "leaf": {
+    "mean_of_mean_R": 0.28971016693765955,
+    "sd_of_mean_R": 0.017968801585852002,
+    "mean_of_sd_R": 0.17487953389118202,
+    "auc_mean_R_drought": 0.6524222405725296,
+    "mean_R_drought": 0.29712805840019113,
+    "mean_R_control": 0.28839907090964684
+   },
+   "canopy": {
+    "mean_of_mean_R": 0.22475608022161167,
+    "sd_of_mean_R": 0.03442077510638897,
+    "mean_of_sd_R": 0.14927803697859354,
+    "auc_mean_R_drought": 0.7125,
+    "mean_R_drought": 0.2440256312698329,
+    "mean_R_control": 0.21886252385972302
+   }
+  },
+  "max_deviation_from_stored": 0.0026931662087912034
+ },
+ "full_spectrum": {
+  "raw": {
+   "leaf to leaf": {
+    "auc": 0.6415152766308836,
+    "n": 341,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.5820878016758255,
+     0.6975664149125677
+    ],
+    "ci95_plot": [
+     0.5459446293954272,
+     0.7364694712618636
+    ]
+   },
+   "canopy to canopy": {
+    "auc": 0.8010416666666667,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.6739811912225705,
+     0.9063638918881302
+    ],
+    "ci95_plot": [
+     0.6789928102587949,
+     0.9350069786535304
+    ]
+   },
+   "leaf to canopy": {
+    "auc": 0.634375,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.49037367724867725,
+     0.7763610197368418
+    ],
+    "ci95_plot": [
+     0.42653381774475524,
+     0.7766125760649086
+    ]
+   },
+   "leaf to canopy, standardised": {
+    "auc": 0.6,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.45,
+     0.7429812103869076
+    ],
+    "ci95_plot": [
+     0.34945148953301125,
+     0.7783187839001792
+    ]
+   }
+  },
+  "snv": {
+   "leaf to leaf": {
+    "auc": 0.6477773190200936,
+    "n": 341,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.5902812586967531,
+     0.7042324593664344
+    ],
+    "ci95_plot": [
+     0.5525124215949566,
+     0.7357037616182838
+    ]
+   },
+   "canopy to canopy": {
+    "auc": 0.746875,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.6135392594537815,
+     0.8584920847210488
+    ],
+    "ci95_plot": [
+     0.6378414149731979,
+     0.8744072023526945
+    ]
+   },
+   "leaf to canopy": {
+    "auc": 0.521875,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.3635179107889237,
+     0.6687501632706374
+    ],
+    "ci95_plot": [
+     0.31395060303537425,
+     0.7258018271411127
+    ]
+   },
+   "leaf to canopy, standardised": {
+    "auc": 0.36666666666666664,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.23019564636752135,
+     0.5145973767885532
+    ],
+    "ci95_plot": [
+     0.19095238095238096,
+     0.5656289278531925
+    ]
+   }
+  },
+  "snv+brightness": {
+   "leaf to leaf": {
+    "auc": 0.6644646297825488,
+    "n": 341,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.6074473130099503,
+     0.7196517811261476
+    ],
+    "ci95_plot": [
+     0.5706330439575583,
+     0.7523613210669271
+    ]
+   },
+   "canopy to canopy": {
+    "auc": 0.7354166666666667,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.5987358061580316,
+     0.8501665530398171
+    ],
+    "ci95_plot": [
+     0.6350941480017567,
+     0.8486757308159107
+    ]
+   },
+   "leaf to canopy": {
+    "auc": 0.5458333333333333,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.3876698014629049,
+     0.6885968349557279
+    ],
+    "ci95_plot": [
+     0.3381251488449631,
+     0.7405438256807424
+    ]
+   },
+   "leaf to canopy, standardised": {
+    "auc": 0.43645833333333334,
+    "n": 62,
+    "n_plots": 12,
+    "n_drought_plots": 6,
+    "n_control_plots": 6,
+    "ci95_spectrum": [
+     0.29206232492997203,
+     0.5841431556948797
+    ],
+    "ci95_plot": [
+     0.2539434523809524,
+     0.6621249076127125
+    ]
+   }
+  }
+ },
+ "indices": {
+  "leaf to leaf": {
+   "auc": 0.6267547481420314,
+   "n": 341,
+   "n_plots": 12,
+   "n_drought_plots": 6,
+   "n_control_plots": 6,
+   "ci95_spectrum": [
+    0.5652731023474058,
+    0.6870339805493476
+   ],
+   "ci95_plot": [
+    0.5561757309290204,
+    0.6916417595851865
+   ]
+  },
+  "canopy to canopy": {
+   "auc": 0.8166666666666667,
+   "n": 62,
+   "n_plots": 12,
+   "n_drought_plots": 6,
+   "n_control_plots": 6,
+   "ci95_spectrum": [
+    0.7047470238095238,
+    0.9159663865546218
+   ],
+   "ci95_plot": [
+    0.6586504941599282,
+    0.9333603238866397
+   ]
+  },
+  "leaf to canopy": {
+   "auc": 0.8166666666666667,
+   "n": 62,
+   "n_plots": 12,
+   "n_drought_plots": 6,
+   "n_control_plots": 6,
+   "ci95_spectrum": [
+    0.7051282051282052,
+    0.9117813990461048
+   ],
+   "ci95_plot": [
+    0.6836369037973317,
+    0.9230953257269047
+   ]
+  },
+  "leaf to canopy, standardised": {
+   "auc": 0.8114583333333333,
+   "n": 62,
+   "n_plots": 12,
+   "n_drought_plots": 6,
+   "n_control_plots": 6,
+   "ci95_spectrum": [
+    0.6953634891456583,
+    0.9091158293460924
+   ],
+   "ci95_plot": [
+    0.710098139853179,
+    0.9217572463768116
+   ]
+  }
+ },
+ "three_class": {
+  "raw": {
+   "leaf": {
+    "accuracy": 0.4816247582205029,
+    "n": 517
+   },
+   "canopy": {
+    "accuracy": 0.5348837209302325,
+    "n": 86
+   }
+  },
+  "snv": {
+   "leaf": {
+    "accuracy": 0.5164410058027079,
+    "n": 517
+   },
+   "canopy": {
+    "accuracy": 0.5,
+    "n": 86
+   }
+  },
+  "snv+brightness": {
+   "leaf": {
+    "accuracy": 0.5222437137330754,
+    "n": 517
+   },
+   "canopy": {
+    "accuracy": 0.4883720930232558,
+    "n": 86
+   }
+  }
+ },
+ "paired": {
+  "canopy to canopy - leaf to leaf|raw": {
+   "diff": 0.15952639003578306,
+   "ci95_plot": [
+    -0.0006871770804006065,
+    0.3261861813339829
+   ],
+   "share_positive": 0.9729864932466233,
+   "n_draws": 1999
+  },
+  "standardised - plain, leaf to canopy|raw": {
+   "diff": -0.034375000000000044,
+   "ci95_plot": [
+    -0.13250548045305074,
+    0.07289135763000851
+   ],
+   "share_positive": 0.22311155577788894,
+   "n_draws": 1999
+  },
+  "canopy to canopy - leaf to canopy|raw": {
+   "diff": 0.16666666666666663,
+   "ci95_plot": [
+    -0.01687409812409807,
+    0.3968253968253968
+   ],
+   "share_positive": 0.9584792396198099,
+   "n_draws": 1999
+  },
+  "canopy to canopy - leaf to leaf|snv": {
+   "diff": 0.09909768097990634,
+   "ci95_plot": [
+    -0.05502842795029678,
+    0.23921713193302854
+   ],
+   "share_positive": 0.9099549774887443,
+   "n_draws": 1999
+  },
+  "standardised - plain, leaf to canopy|snv": {
+   "diff": -0.15520833333333334,
+   "ci95_plot": [
+    -0.26567507002801116,
+    -0.016626016260162635
+   ],
+   "share_positive": 0.014507253626813406,
+   "n_draws": 1999
+  },
+  "canopy to canopy - leaf to canopy|snv": {
+   "diff": 0.22499999999999998,
+   "ci95_plot": [
+    0.0029813519813519985,
+    0.45065586419753084
+   ],
+   "share_positive": 0.9759879939969985,
+   "n_draws": 1999
+  },
+  "canopy to canopy - leaf to leaf|snv+brightness": {
+   "diff": 0.07095203688411789,
+   "ci95_plot": [
+    -0.0742141994156912,
+    0.202185935622581
+   ],
+   "share_positive": 0.847423711855928,
+   "n_draws": 1999
+  },
+  "standardised - plain, leaf to canopy|snv+brightness": {
+   "diff": -0.10937499999999994,
+   "ci95_plot": [
+    -0.24768881792869796,
+    0.05275872507122499
+   ],
+   "share_positive": 0.09554777388694347,
+   "n_draws": 1999
+  },
+  "canopy to canopy - leaf to canopy|snv+brightness": {
+   "diff": 0.18958333333333344,
+   "ci95_plot": [
+    -0.011180555555555518,
+    0.4074239417989418
+   ],
+   "share_positive": 0.9639819909954978,
+   "n_draws": 1999
+  },
+  "canopy to canopy - leaf to leaf|indices": {
+   "diff": 0.1899119185246353,
+   "ci95_plot": [
+    0.028058824897910083,
+    0.3069634250242642
+   ],
+   "share_positive": 0.9869934967483742,
+   "n_draws": 1999
+  },
+  "standardised - plain, leaf to canopy|indices": {
+   "diff": -0.00520833333333337,
+   "ci95_plot": [
+    -0.07865379291251383,
+    0.0953576137112722
+   ],
+   "share_positive": 0.42021010505252626,
+   "n_draws": 1999
+  },
+  "canopy to canopy - leaf to canopy|indices": {
+   "diff": 0.0,
+   "ci95_plot": [
+    -0.09525879917184264,
+    0.09572159090909084
+   ],
+   "share_positive": 0.4867433716858429,
+   "n_draws": 1999
+  },
+  "raw - snv|leaf to leaf": {
+   "diff": -0.006262042389210021,
+   "ci95_plot": [
+    -0.03656573861719251,
+    0.03080068630071904
+   ],
+   "share_positive": 0.33616808404202103,
+   "n_draws": 1999
+  },
+  "indices - snv|leaf to leaf": {
+   "diff": -0.021022570878062252,
+   "ci95_plot": [
+    -0.07905787446798393,
+    0.03403906978372617
+   ],
+   "share_positive": 0.2226113056528264,
+   "n_draws": 1999
+  },
+  "indices - raw|leaf to leaf": {
+   "diff": -0.014760528488852231,
+   "ci95_plot": [
+    -0.07116878481346597,
+    0.035285127731340134
+   ],
+   "share_positive": 0.28264132066033015,
+   "n_draws": 1999
+  },
+  "raw - snv|canopy to canopy": {
+   "diff": 0.054166666666666696,
+   "ci95_plot": [
+    -0.011673955296404331,
+    0.14166536162660187
+   ],
+   "share_positive": 0.9439719859929965,
+   "n_draws": 1999
+  },
+  "indices - snv|canopy to canopy": {
+   "diff": 0.0697916666666667,
+   "ci95_plot": [
+    -0.04466427129470611,
+    0.16620244402062584
+   ],
+   "share_positive": 0.8899449724862432,
+   "n_draws": 1999
+  },
+  "indices - raw|canopy to canopy": {
+   "diff": 0.015625,
+   "ci95_plot": [
+    -0.1271241018146389,
+    0.1445120954560313
+   ],
+   "share_positive": 0.5477738869434717,
+   "n_draws": 1999
+  },
+  "raw - snv|leaf to canopy": {
+   "diff": 0.11250000000000004,
+   "ci95_plot": [
+    -0.05735885733603788,
+    0.2508410586124402
+   ],
+   "share_positive": 0.9089544772386193,
+   "n_draws": 1999
+  },
+  "indices - snv|leaf to canopy": {
+   "diff": 0.2947916666666667,
+   "ci95_plot": [
+    0.12025218371372214,
+    0.4640690464219876
+   ],
+   "share_positive": 0.9994997498749375,
+   "n_draws": 1999
+  },
+  "indices - raw|leaf to canopy": {
+   "diff": 0.18229166666666663,
+   "ci95_plot": [
+    0.08249821249821251,
+    0.29166666666666663
+   ],
+   "share_positive": 1.0,
+   "n_draws": 1999
+  },
+  "raw - snv|leaf to canopy, standardised": {
+   "diff": 0.23333333333333334,
+   "ci95_plot": [
+    0.020283071906448506,
+    0.3916341463414633
+   ],
+   "share_positive": 0.9824912456228114,
+   "n_draws": 1999
+  },
+  "indices - snv|leaf to canopy, standardised": {
+   "diff": 0.44479166666666664,
+   "ci95_plot": [
+    0.22885171267524201,
+    0.6625271739130434
+   ],
+   "share_positive": 1.0,
+   "n_draws": 1999
+  },
+  "indices - raw|leaf to canopy, standardised": {
+   "diff": 0.2114583333333333,
+   "ci95_plot": [
+    0.04697293447293453,
+    0.441322458029775
+   ],
+   "share_positive": 0.992496248124062,
+   "n_draws": 1999
+  }
+ }
+}
